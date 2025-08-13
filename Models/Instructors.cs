@@ -7,6 +7,15 @@ namespace EFCoreAssignment_01.Models;
 [Table("Instructor")]
 internal class Instructors
 {
+    // Constructor to Creation
+    public Instructors(string name, decimal? bouns, decimal salary, decimal? hourrate, int dep_id)
+    {
+        Name = name;
+        Bouns = bouns;
+        Salary = salary;
+        this.hourrate = hourrate;
+        Dep_id = dep_id;
+    }
     [Key]
     public int Id { get; set; }
     [MaxLength(20)]
@@ -20,6 +29,12 @@ internal class Instructors
     [Column(TypeName = "Decimal(5,2)")]
     public decimal? hourrate  { get; set; }
     public int Dep_id { get; set; }
+
+    // overide to string to read
+    public override string ToString()
+    {
+        return $"ID : {Id} , Name : {Name} , Bouns : {Bouns} , Salary : {Salary} , Hour Rate : {hourrate} , Department_ID : {Dep_id}";
+    }
 
 }
 #endregion

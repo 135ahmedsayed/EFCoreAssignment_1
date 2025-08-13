@@ -5,7 +5,10 @@ namespace EFCoreAssignment_01.Context
 {
     internal class DITIDbContext : DbContext
     {
+        public DbSet<Topics> Topic { get; set; }
+        public DbSet<Course_Ins> Course_Ins { get; set; }
         public DbSet<Stud_Courses> Stud_Course { get; set; }
+        public DbSet<Departments> Department { get; set; }
         public DbSet<Instructors> Instructors { get; set; }
         public DbSet<Students> Student {  get; set; }
         public DbSet<Courses> Course { get; set; }
